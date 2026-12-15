@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"html/template"
 	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -71,6 +72,7 @@ var cv = []Section{
 	{
 		Name: "Peer-Reviewed Publications <small>(*=corresponding author; self and advisees are underlined)</small>",
 		Citations: []template.HTML{
+			"abadi2026onehealth", "shlipak2026onroad", "wang2026trade", "koolik2026methodological", "wu2026refined", "yang2025atmospheric",
 			"Goodkind2025", "guo2024uncertainty", "yang2024atmospheric", "park2024",
 			"giang2024", "Peshin_2024", "Schollaert_2024", "Schollaert2023", "ywang2023", "Nawaz2023",
 			"gallagher2023", "jackson2023city", "thind2022environmental",
@@ -86,7 +88,7 @@ var cv = []Section{
 	{
 		Name: "Preprints and Manuscripts Submitted for Review <small>(*=corresponding author; self and advisees are underlined)</small>",
 		Citations: []template.HTML{
-			"koolik2025methodological", "wang2025trade", "yang2025atmospheric", "kazemi2024aidovecl", "KelpNN2018",
+			"kazemi2024aidovecl", "KelpNN2018",
 		},
 	},
 	// {
@@ -98,7 +100,7 @@ var cv = []Section{
 	// },
 	{
 		Name:      "Reports and Other Publications",
-		Citations: []template.HTML{"SABBenMAP2024", "Tessum2010a", "Tessum2010"},
+		Citations: []template.HTML{"TessumChesterfield2025", "SABBenMAP2024", "Tessum2010a", "Tessum2010"},
 	},
 	{
 		Name:      "Conference Papers",
@@ -107,7 +109,8 @@ var cv = []Section{
 	{
 		Name: "Invited Presentations",
 		Citations: []template.HTML{
-			"Tessum2025SCM",
+			"Tessum2026BAAD", "Tessum2026KyushuUNIQ", "Tessum2026IITB", "Tessum2026NTU", "Tessum2026JuliaEO",
+			"Tessum2025AGU_ML", "Tessum2025AGU_exposure", "Tessum2025UBC", "Tessum2025Kyushu", "Tessum2025SCM",
 			"Tessum2024mena", "Tessum2024CMAS", "Tessum2024nasaAI",
 			"Tessum2023AGU", "Tessum2023UVic", "Tessum2023NASA614",
 			"Tessum2022HAQAST", "Tessum2022NASAGMAO",
@@ -123,6 +126,7 @@ var cv = []Section{
 	{
 		Name: "Conference Presentations",
 		Citations: []template.HTML{
+			"fatima2026agu", "liu2026agu", "park2026agu", "yang2026agu", "wang2026agu",
 			"kim2024agu", "yang2024agu", "swang2024agu", "park2024agu", "liu2024agu", "guo2024agu", "fatima2024agu",
 			"yang2023agu", "swang2023agu", "ran2023agu",
 			"park2023agu", "jliu2023agu", "fatima2023agu", "guo2023agu", "park2023iama",
@@ -451,6 +455,19 @@ func underlineName(s string) string {
 }
 
 func formatCitationFunc(citations map[template.HTML]*bibtex.BibEntry) func(template.HTML) (template.HTML, error) {
+	format := formatCitationRaw(citations)
+	return func(key template.HTML) (template.HTML, error) {
+		s, err := format(key)
+		return subscriptPM(s), err
+	}
+}
+
+// subscriptPM renders the "2.5" in "PM2.5" as a subscript.
+func subscriptPM(s template.HTML) template.HTML {
+	return template.HTML(strings.ReplaceAll(string(s), "PM2.5", "PM<sub>2.5</sub>"))
+}
+
+func formatCitationRaw(citations map[template.HTML]*bibtex.BibEntry) func(template.HTML) (template.HTML, error) {
 	return func(key template.HTML) (template.HTML, error) {
 		elem, ok := citations[key]
 		if !ok {
@@ -703,7 +720,15 @@ func printPDF(cv []byte, filename string) {
 	allocCtx, cancel := chromedp.NewExecAllocator(context.Background(), opts...)
 	defer cancel()
 
-	ctx, cancel := chromedp.NewContext(allocCtx)
+	// Newer Chrome versions emit CDP events that this version of cdproto
+	// does not recognize. These are harmless, so drop them from the log.
+	ctx, cancel := chromedp.NewContext(allocCtx, chromedp.WithErrorf(func(format string, args ...interface{}) {
+		msg := fmt.Sprintf(format, args...)
+		if strings.Contains(msg, "unhandled page event") || strings.Contains(msg, "could not unmarshal event") {
+			return
+		}
+		log.Printf("ERROR: %s", msg)
+	}))
 	defer cancel()
 
 	pdfPrint := chromedp.ActionFunc(func(ctx context.Context) error {

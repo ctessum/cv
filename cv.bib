@@ -1,29 +1,72 @@
-@article{koolik2025methodological,
-  title={Methodological Design Choices Can Affect Air Pollution Exposure Disparity Estimates: A Case Study on California's Agricultural Sector},
-  author={Koolik, Libby and Speizer, Simone and Rong, Clara and Chambliss, Sarah and Marshall, Julian D. and Morello-Frosch, Rachel and Tessum, Christopher W. and Apte, Joshua S.},
-  journal={ChemRxiv},
-  year={2025},
-  doi={10.26434/chemrxiv-2025-jcdnz},
-  note={Preprint, not peer-reviewed},
-  url={https://doi.org/10.26434/chemrxiv-2025-jcdnz}
+@article{abadi2026onehealth,
+  title={Developing Scenario-Based Strategies for Health, Climate, and Environmental Preparedness: The One Health, One Earth Approach},
+  author={Abadi, Azar M. and Brumfield, Kyle D. and Usmani, Moiz and Jiang, Gemma and Chakraborty, T. C. and Wang, Yuzhou and Zhou, Zhijie and He, Cenlin and Qiu, Minghao and Stowell, Jennifer D. and Fritz, Douglas and Kumar, Sunil and Guo, Qiang and Xiong, Ying and Destouni, Georgia and Xiao, Qian and Hu, Xindi C. and Fong, Kelvin C. and Hang, Yun and Nielsen-Gammon, John and Habre, Rima and Bratburd, Jennifer R. and Tessum, Christopher W. and Jutla, Antarpreet and Colwell, Rita R. and Filippelli, Gabriel M. and Nguyen, Thanh H.},
+  journal={GeoHealth},
+  volume={10},
+  number={4},
+  pages={e2025GH001674},
+  year={2026},
+  doi={10.1029/2025GH001674},
+  url={https://doi.org/10.1029/2025GH001674}
 }
 
-@article{wang2025trade,
-  title={International (Fair) Trade in Air-Quality-Related Mortality},
+@article{shlipak2026onroad,
+  title={Impact of different on-road vehicle emissions inventories on downstream air quality, exposure, health, and equity assessments},
+  author={Shlipak, Kyan K. and Lang, Victoria A. and Santiago, Martha and Tessum, Christopher W. and Horton, Daniel E.},
+  journal={Environmental Research Letters},
+  volume={21},
+  number={21},
+  pages={214017},
+  year={2026},
+  doi={10.1088/1748-9326/aeba01},
+  url={https://doi.org/10.1088/1748-9326/aeba01}
+}
+
+@article{wang2026trade,
+  title={International trade and air-quality-related mortality},
   author={Wang, Shiyuan and Thakrar, Sumil and Johnson, Justin and Tessum, Christopher W*},
-  journal={In Review},
-  url={},
-  year={2025}
+  journal={Nature Communications},
+  volume={17},
+  number={1},
+  pages={3518},
+  year={2026},
+  doi={10.1038/s41467-026-71408-w},
+  url={https://doi.org/10.1038/s41467-026-71408-w}
+}
+
+@article{koolik2026methodological,
+  title={Methodological Design Choices Can Affect Air Pollution Exposure Disparity Estimates: A Case Study on California's Agricultural Sector},
+  author={Koolik, Libby H. and Speizer, Simone and Rong, Clara and Chambliss, Sarah and Marshall, Julian D. and Morello-Frosch, Rachel and Tessum, Christopher W. and Apte, Joshua S.},
+  journal={Environmental Science & Technology},
+  volume={60},
+  number={6},
+  pages={4753–4763},
+  year={2026},
+  doi={10.1021/acs.est.5c10796},
+  url={https://doi.org/10.1021/acs.est.5c10796}
+}
+
+@article{wu2026refined,
+  title={The contributions of refined anthropogenic sources to PM2.5 air quality and health impacts in China from 2020 to 2030, and associated policy benefits},
+  author={Wu, Ruili and Qin, Xinying and Zhao, Hongyan and Cheng, Jing and Liu, Shigan and Tessum, Christopher W. and Zhang, Qiang},
+  journal={Environmental Pollution},
+  volume={394},
+  pages={127743},
+  year={2026},
+  doi={10.1016/j.envpol.2026.127743},
+  url={https://doi.org/10.1016/j.envpol.2026.127743}
 }
 
 @article{yang2025atmospheric,
-  title={Atmospheric chemistry surrogate modeling with sparse identification of mass action dynamics},
+  title={Atmospheric Chemistry Surrogate Modeling With Sparse Identification of Mass Action Dynamics},
   author={Yang, Xiaokai and Guo, Lin and Tessum, Christopher W*},
-  journal={ESS Open Archive},
-  doi={10.22541/essoar.174534373.33273911/v1},
+  journal={Journal of Geophysical Research: Machine Learning and Computation},
+  volume={2},
+  number={4},
+  pages={e2025JH000731},
   year={2025},
-  url={https://doi.org/10.22541/essoar.174534373.33273911/v1},
-  publisher={Authorea}
+  doi={10.1029/2025JH000731},
+  url={https://doi.org/10.1029/2025JH000731}
 }
 
 @article{Goodkind2025,
@@ -102,6 +145,16 @@ eprint = {https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/2024JH000132},
 note = {e2024JH000132 2024JH000132},
 abstract = {Abstract Modeling atmospheric chemistry is computationally expensive and limits the widespread use of chemical transport models. This computational cost arises from solving high-dimensional systems of stiff differential equations. Previous work has demonstrated the promise of machine learning (ML) to accelerate air quality model simulations but has suffered from numerical instability during long-term simulations. This may be because previous ML-based efforts have relied on explicit Euler time integration—which is known to be unstable for stiff systems—and have used neural networks which are prone to overfitting. We hypothesize that parsimonious models combined with modern numerical integration techniques can overcome this limitation. Using a small-scale mechanism to explore the potential of these methods, we have created a machine-learned surrogate by (a) reducing dimensionality using singular value decomposition to create an interpretably-compressed low-dimensional latent space and (b) using Sparse Identification of Nonlinear Dynamics (SINDy) to create a differential-equation-based representation of the underlying dynamics in the compressed latent space with reduced stiffness. The root mean square error of ML model prediction for ozone concentration over 9 days is 37.8\% of the root mean square concentration across all simulations in our testing data set. The surrogate model is 10× faster with 12× fewer integration timesteps compared to reference model and is numerically stable in all tested simulations. Overall, we find that SINDy can be used to create fast, stable, and accurate surrogates of a simple photochemical mechanism. In future work, we will explore the application of this method to more detailed mechanisms and their use in large-scale simulations.},
 year = {2024}
+}
+
+@techreport{TessumChesterfield2025,
+address = {Charlottesville, VA, USA},
+author = {Tessum, Christopher W.},
+institution = {Southern Environmental Law Center},
+pages = {22 pp},
+title = {{Disproportionate Impacts of Proposed Emissions from the Chesterfield Gas Plant}},
+url = {https://www.selc.org/wp-content/uploads/2025/10/TESSUM-FINAL-REPORT_DISPROPORTIONATE-IMPACTS-OCTOBER-2025.pdf},
+year = {2025}
 }
 
 @techreport{SABBenMAP2024,
